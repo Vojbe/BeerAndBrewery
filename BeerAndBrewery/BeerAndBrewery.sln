@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Service", "Service", "{FE87CB12-1FDA-452F-B0D2-81C501DCC514}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{FE87CB12-1FDA-452F-B0D2-81C501DCC514}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "System", "System", "{FA3D9220-B2FD-4879-B4BD-D2BA9C78219E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Modules", "Modules", "{04CFD521-1455-40E7-BB34-5C9A65CA626A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BeerAndBrewery.Service", "Service\BeerAndBrewery.Service.csproj", "{3EB3F148-5D06-482A-B1AC-7127E1BACA81}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3EB3F148-5D06-482A-B1AC-7127E1BACA81}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EB3F148-5D06-482A-B1AC-7127E1BACA81}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EB3F148-5D06-482A-B1AC-7127E1BACA81}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EB3F148-5D06-482A-B1AC-7127E1BACA81}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3EB3F148-5D06-482A-B1AC-7127E1BACA81} = {FE87CB12-1FDA-452F-B0D2-81C501DCC514}
+	EndGlobalSection
+EndGlobal
