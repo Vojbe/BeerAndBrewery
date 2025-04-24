@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <RootNamespace>BeerAndBrewery.Modules.Identity.Infrastructure</RootNamespace>
+        <AssemblyName>BeerAndBrewery.Modules.Identity.Infrastructure</AssemblyName>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.14"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Shared\Infrastructure\Shared.Infrastructure.csproj"/>
+        <ProjectReference Include="..\..\..\System\BeerAndBrewery.System.csproj"/>
+    </ItemGroup>
+
+</Project>

@@ -8,10 +8,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="FastEndpoints" Version="5.35.0" />
-      <PackageReference Include="FastEndpoints.Swagger" Version="5.35.0" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.14" />
-      <PackageReference Include="NSwag.AspNetCore" Version="14.3.0" />
+        <ProjectReference Include="..\Modules\Identity\Infrastructure\Modules.Identity.Infrastructure.csproj"/>
+        <ProjectReference Include="..\Shared\API\Shared.API.csproj"/>
+        <ProjectReference Include="..\System\BeerAndBrewery.System.csproj"/>
     </ItemGroup>
 
 </Project>
