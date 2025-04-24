@@ -8,4 +8,10 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Shared\Infrastructure\Shared.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\..\System\BeerAndBrewery.System.csproj" />
+      <ProjectReference Include="..\Core\Modules.Beer.Core.csproj" />
+    </ItemGroup>
+
 </Project>

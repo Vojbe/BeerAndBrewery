@@ -4,6 +4,7 @@
         <TargetFramework>net8.0</TargetFramework>
         <RootNamespace>BeerAndBrewery.Modules.Identitye</RootNamespace>
         <AssemblyName>BeerAndBrewery.Modules.Identity</AssemblyName>
+        <OutputType>Library</OutputType>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
