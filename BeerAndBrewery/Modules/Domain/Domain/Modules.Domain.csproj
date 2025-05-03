@@ -2,8 +2,8 @@
 
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
-        <RootNamespace>BeerAndBrewery.Modules.Beer</RootNamespace>
-        <AssemblyName>BeerAndBrewery.Modules.Beer</AssemblyName>
+        <RootNamespace>BeerAndBrewery.Modules.Domain</RootNamespace>
+        <AssemblyName>BeerAndBrewery.Modules.Domain</AssemblyName>
         <OutputType>Library</OutputType>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -11,7 +11,12 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\..\Shared\API\Shared.API.csproj" />
-      <ProjectReference Include="..\Infrastructure\Modules.Beer.Infrastructure.csproj" />
+      <ProjectReference Include="..\Infrastructure\Modules.Domain.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="API\" />
+        <Folder Include="Properties\" />
     </ItemGroup>
 
 </Project>

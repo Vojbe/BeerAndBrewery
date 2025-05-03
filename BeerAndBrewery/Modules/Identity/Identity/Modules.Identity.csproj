@@ -7,6 +7,7 @@
         <OutputType>Library</OutputType>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <UserSecretsId>d5d44573-30c8-408b-bf9d-e986e7b4cc83</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
@@ -14,9 +15,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\Service\BeerAndBrewery.Service.csproj"/>
+        <ProjectReference Include="..\..\..\System\BeerAndBrewery.System.csproj"/>
         <ProjectReference Include="..\..\..\Shared\API\Shared.API.csproj"/>
         <ProjectReference Include="..\Infrastructure\Modules.Identity.Infrastructure.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Properties\" />
     </ItemGroup>
 
 </Project>

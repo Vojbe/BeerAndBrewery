@@ -1,25 +1,30 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using FastEndpoints;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 
 namespace BeerAndBrewery.Modules.Identity.API;
 
-internal static class SignInEndpoint
+public class SignInEndpoint(UserManager<IdentityUser> userManager, SignInManager signInManager, JwtService jwtService)
+    : Endpoint<SignInRequest, SignInResponse>
 {
-    public static async Task<Results<Ok<SignInResponse>, UnauthorizedHttpResult>> HandleAsync(
-        [FromBody] SignInRequest request,
-        UserManager<IdentityUser> userManager,
-        SignInManager signInManager,
-        JwtService jwtService)
+    public override void Configure()
     {
-        var user = await userManager.FindByNameAsync(request.Username);
+        Post("sign-in");
+        AllowAnonymous();
+        Group<Identity>();
+    }
+
+    public override async Task<Results<Ok<SignInResponse>, UnauthorizedHttpResult>> HandleAsync(SignInRequest req,
+        CancellationToken ct)
+    {
+        var user = await userManager.FindByNameAsync(req.Username);
         if (user is null)
         {
             return TypedResults.Unauthorized();
         }
 
-        var signInResult = await signInManager.CheckPasswordSignInAsync(user, request.Password, true);
+        var signInResult = await signInManager.CheckPasswordSignInAsync(user, req.Password, true);
         // Specific cases could be solved here: `signInResult.IsLockedOut`, `signInResult.IsNotAllowed`
         if (!signInResult.Succeeded)
         {
@@ -28,6 +33,6 @@ internal static class SignInEndpoint
 
         var userRoles = await userManager.GetRolesAsync(user);
         var accessToken = jwtService.GenerateAccessToken(userRoles);
-        return TypedResults.Ok(new SignInResponse(accessToken));
+        return TypedResults.Ok(new SignInResponse { AccessToken = accessToken });
     }
 }

@@ -4,15 +4,21 @@
         <TargetFramework>net8.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <RootNamespace>Service</RootNamespace>
+        <UserSecretsId>4700c0f4-f98a-4b7c-a9e1-0442140f7302</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Modules\Beer\Beer\Modules.Beer.csproj" />
-        <ProjectReference Include="..\Modules\Brewery\Brewery\Modules.Brewery.csproj" />
-        <ProjectReference Include="..\Modules\Identity\Infrastructure\Modules.Identity.Infrastructure.csproj"/>
+        <ProjectReference Include="..\Modules\Domain\Domain\Modules.Domain.csproj" />
+        <ProjectReference Include="..\Modules\Identity\Identity\Modules.Identity.csproj"/>
         <ProjectReference Include="..\Shared\API\Shared.API.csproj"/>
         <ProjectReference Include="..\System\BeerAndBrewery.System.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.4">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
     </ItemGroup>
 
 </Project>

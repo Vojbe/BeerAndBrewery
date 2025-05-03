@@ -4,7 +4,7 @@ using System.Security.Claims;
 
 namespace BeerAndBrewery.Modules.Identity;
 
-internal class JwtService(SymmetricSecurityKey issuerSigningKey, string issuer, string audience, int accessTokenExpirationMinutes)
+public class JwtService(SymmetricSecurityKey issuerSigningKey, string issuer, string audience, int accessTokenExpirationMinutes)
 {
     public string GenerateAccessToken(IEnumerable<string> roles)
     {

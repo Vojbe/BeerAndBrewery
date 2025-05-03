@@ -2,8 +2,8 @@
 
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
-        <RootNamespace>BeerAndBrewery.Modules.Beer.Infrastructure</RootNamespace>
-        <AssemblyName>BeerAndBrewery.Modules.Beer.Infrastructure</AssemblyName>
+        <RootNamespace>BeerAndBrewery.Modules.Domain.Infrastructure</RootNamespace>
+        <AssemblyName>BeerAndBrewery.Modules.Domain.Infrastructure</AssemblyName>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
@@ -11,7 +11,7 @@
     <ItemGroup>
       <ProjectReference Include="..\..\..\Shared\Infrastructure\Shared.Infrastructure.csproj" />
       <ProjectReference Include="..\..\..\System\BeerAndBrewery.System.csproj" />
-      <ProjectReference Include="..\Core\Modules.Beer.Core.csproj" />
+      <ProjectReference Include="..\Core\Modules.Domain.Core.csproj" />
     </ItemGroup>
 
 </Project>

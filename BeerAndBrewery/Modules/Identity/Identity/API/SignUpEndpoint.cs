@@ -1,39 +1,33 @@
-﻿using BeerAndBrewery.System.Validation;
+﻿using FastEndpoints;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 
 namespace BeerAndBrewery.Modules.Identity.API;
 
-internal static class SignUpEndpoint
+public class SignUpEndpoint(UserManager<IdentityUser> userManager) : Endpoint<SignUpRequest>
 {
-    public static async Task<Results<Ok, UnprocessableEntity<IEnumerable<ValidationIssue>>>> HandleAsync(
-        [FromBody] SignUpRequest request,
-        UserManager<IdentityUser> userManager)
+    public override void Configure()
     {
-        var validationIssues = PropertiesValidator.Validate(request);
-        if (validationIssues.Any())
-        {
-            return TypedResults.UnprocessableEntity(validationIssues);
-        }
+        Post("sign-up");
+        AllowAnonymous();
+        Group<Identity>();
+    }
 
-        var username = request.Username.Trim();
+    public override async Task<Results<Ok, BadRequest<string>>> HandleAsync(SignUpRequest req, CancellationToken ct)
+    {
+        var username = req.Username.Trim();
         var signUpUser = new IdentityUser(username)
         {
-            Email = request.Email
+            Email = req.Email
         };
 
-        // Password pre-validation
         foreach (var validator in userManager.PasswordValidators)
         {
-            var validationResult = await validator.ValidateAsync(userManager, signUpUser, request.Password);
+            var validationResult = await validator.ValidateAsync(userManager, signUpUser, req.Password);
             if (!validationResult.Succeeded)
             {
-                return TypedResults.UnprocessableEntity<IEnumerable<ValidationIssue>>(
-                [
-                    new ValidationIssue(nameof(request.Password), ValidationIssueType.InvalidValue)
-                ]);
+                return TypedResults.BadRequest(nameof(req.Password) + " is invalid");
             }
         }
 
@@ -44,22 +38,16 @@ internal static class SignUpEndpoint
 
             if (primaryError?.Code == nameof(IdentityErrorDescriber.DuplicateUserName))
             {
-                return TypedResults.UnprocessableEntity<IEnumerable<ValidationIssue>>(
-                [
-                    new ValidationIssue(nameof(request.Username), ValidationIssueType.Duplicate)
-                ]);
+                return TypedResults.BadRequest(nameof(req.Username) + " is already taken");
             }
 
-            return TypedResults.UnprocessableEntity<IEnumerable<ValidationIssue>>([]);
+            return TypedResults.BadRequest("Something went wrong");
         }
 
-        var addPasswordResult = await userManager.AddPasswordAsync(signUpUser, request.Password);
+        var addPasswordResult = await userManager.AddPasswordAsync(signUpUser, req.Password);
         if (!addPasswordResult.Succeeded)
         {
-            return TypedResults.UnprocessableEntity<IEnumerable<ValidationIssue>>(
-            [
-                new ValidationIssue(nameof(request.Password), ValidationIssueType.InvalidValue)
-            ]);
+            return TypedResults.BadRequest(nameof(req.Password) + " is invalid");
         }
 
         return TypedResults.Ok();
