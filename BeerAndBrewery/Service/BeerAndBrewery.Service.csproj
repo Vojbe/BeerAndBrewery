@@ -8,6 +8,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\Modules\Beer\Beer\Modules.Beer.csproj" />
+        <ProjectReference Include="..\Modules\Brewery\Brewery\Modules.Brewery.csproj" />
         <ProjectReference Include="..\Modules\Identity\Infrastructure\Modules.Identity.Infrastructure.csproj"/>
         <ProjectReference Include="..\Shared\API\Shared.API.csproj"/>
         <ProjectReference Include="..\System\BeerAndBrewery.System.csproj"/>

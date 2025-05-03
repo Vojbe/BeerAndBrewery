@@ -3,6 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Service", "Service", "{FE87CB12-1FDA-452F-B0D2-81C501DCC514}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "System", "System", "{FA3D9220-B2FD-4879-B4BD-D2BA9C78219E}"
+	ProjectSection(SolutionItems) = preProject
+		System\Validation\ValidationIssue.cs = System\Validation\ValidationIssue.cs
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Modules", "Modules", "{04CFD521-1455-40E7-BB34-5C9A65CA626A}"
 EndProject

@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
-        <RootNamespace>BeerAndBrewery.Modules.Identitye</RootNamespace>
+        <RootNamespace>BeerAndBrewery.Modules.Identity</RootNamespace>
         <AssemblyName>BeerAndBrewery.Modules.Identity</AssemblyName>
         <OutputType>Library</OutputType>
         <ImplicitUsings>enable</ImplicitUsings>
