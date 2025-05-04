@@ -12,7 +12,6 @@ public static class ServiceCollectionExtensions
     {
         services.AddDbContext<IdentityDbContext>((provider, options) =>
         {
-            // TODO: React to missing configuration
             var sqlConnectionOptions = provider.GetService<IOptions<SqlConnectionOptions>>();
             options.UseSqlServer(sqlConnectionOptions?.Value.SqlConnection);
         });
