@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 namespace BeerAndBrewery.Modules.Identity.API;
 
 public class AssignUserRoleEndpoint(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
-    : Endpoint<AssignUserRoleRequest>
+    : Endpoint<AssignUserRoleRequest, Results<NoContent, NotFound>>
 {
     public override void Configure()
     {
@@ -15,7 +15,7 @@ public class AssignUserRoleEndpoint(UserManager<IdentityUser> userManager, RoleM
         Group<IdentityGroup>();
     }
 
-    public override async Task<Results<Ok, NotFound>> HandleAsync(AssignUserRoleRequest req, CancellationToken ct)
+    public override async Task<Results<NoContent, NotFound>> ExecuteAsync(AssignUserRoleRequest req, CancellationToken ct)
     {
         var user = await userManager.FindByIdAsync(req.UserId);
         if (user is null)
@@ -30,6 +30,6 @@ public class AssignUserRoleEndpoint(UserManager<IdentityUser> userManager, RoleM
         }
 
         await userManager.AddToRoleAsync(user, role.Name);
-        return TypedResults.Ok();
+        return TypedResults.NoContent();
     }
 }

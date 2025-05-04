@@ -6,16 +6,17 @@ using Microsoft.AspNetCore.Identity;
 namespace BeerAndBrewery.Modules.Identity.API;
 
 public class SignInEndpoint(UserManager<IdentityUser> userManager, SignInManager signInManager, JwtService jwtService)
-    : Endpoint<SignInRequest, SignInResponse>
+    : Endpoint<SignInRequest, Results<Ok<SignInResponse>, UnauthorizedHttpResult>>
 {
     public override void Configure()
     {
         Post("sign-in");
         AllowAnonymous();
+        Description(b => b.Produces(401));
         Group<IdentityGroup>();
     }
 
-    public override async Task<Results<Ok<SignInResponse>, UnauthorizedHttpResult>> HandleAsync(SignInRequest req,
+    public override async Task<Results<Ok<SignInResponse>, UnauthorizedHttpResult>> ExecuteAsync(SignInRequest req,
         CancellationToken ct)
     {
         var user = await userManager.FindByNameAsync(req.Username);

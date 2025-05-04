@@ -16,6 +16,9 @@ builder.Services.Configure<SqlConnectionOptions>(builder.Configuration.GetSectio
 
 var app = builder.Build();
 
+app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseFastEndpoints(op =>
 {
     op.Validation.EnableDataAnnotationsSupport = true;
@@ -25,9 +28,5 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwaggerGen();
 }
-
-app.UseHttpsRedirection();
-app.UseAuthentication();
-app.UseAuthorization();
 
 await app.RunAsync();

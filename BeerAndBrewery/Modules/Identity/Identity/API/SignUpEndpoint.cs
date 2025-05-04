@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BeerAndBrewery.Modules.Identity.API;
 
-public class SignUpEndpoint(UserManager<IdentityUser> userManager) : Endpoint<SignUpRequest>
+public class SignUpEndpoint(UserManager<IdentityUser> userManager) : Endpoint<SignUpRequest, Results<NoContent, BadRequest<string>>>
 {
     public override void Configure()
     {
@@ -14,7 +14,7 @@ public class SignUpEndpoint(UserManager<IdentityUser> userManager) : Endpoint<Si
         Group<IdentityGroup>();
     }
 
-    public override async Task<Results<Ok, BadRequest<string>>> HandleAsync(SignUpRequest req, CancellationToken ct)
+    public override async Task<Results<NoContent, BadRequest<string>>> ExecuteAsync(SignUpRequest req, CancellationToken ct)
     {
         var username = req.Username.Trim();
         var signUpUser = new IdentityUser(username)
@@ -50,6 +50,6 @@ public class SignUpEndpoint(UserManager<IdentityUser> userManager) : Endpoint<Si
             return TypedResults.BadRequest(nameof(req.Password) + " is invalid");
         }
 
-        return TypedResults.Ok();
+        return TypedResults.NoContent();
     }
 }
