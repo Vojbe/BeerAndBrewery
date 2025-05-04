@@ -1,6 +1,6 @@
 ﻿namespace BeerAndBrewery.Modules.Domain.API.Person;
 
-public class GetRequest
+public class PersonIdRequest
 {
     public int PersonId { get; set; }
 }

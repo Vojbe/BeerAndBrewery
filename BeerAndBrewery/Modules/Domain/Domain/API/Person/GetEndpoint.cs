@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BeerAndBrewery.Modules.Domain.API.Person;
 
-public class GetEndpoint(DomainDbContext domainDbContext) : Endpoint<GetRequest, Results<Ok<PersonResponse>, NotFound>>
+public class GetEndpoint(DomainDbContext domainDbContext) : Endpoint<PersonIdRequest, Results<Ok<PersonResponse>, NotFound>>
 {
     public override void Configure()
     {
@@ -16,7 +16,7 @@ public class GetEndpoint(DomainDbContext domainDbContext) : Endpoint<GetRequest,
         Group<PersonGroup>();
     }
 
-    public override async Task<Results<Ok<PersonResponse>, NotFound>> ExecuteAsync(GetRequest req, CancellationToken ct)
+    public override async Task<Results<Ok<PersonResponse>, NotFound>> ExecuteAsync(PersonIdRequest req, CancellationToken ct)
     {
         var person = await domainDbContext.Person.Where(p => p.PersonId == req.PersonId).FirstOrDefaultAsync(ct);
         if (person is null)
