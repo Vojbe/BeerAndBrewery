@@ -2,9 +2,9 @@
 
 namespace BeerAndBrewery.Modules.Identity.API;
 
-public sealed class Identity : Group
+public sealed class IdentityGroup : Group
 {
-    public Identity()
+    public IdentityGroup()
     {
         Configure("identity", ep =>
         {

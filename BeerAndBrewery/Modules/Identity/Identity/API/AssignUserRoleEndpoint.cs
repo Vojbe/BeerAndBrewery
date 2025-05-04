@@ -12,7 +12,7 @@ public class AssignUserRoleEndpoint(UserManager<IdentityUser> userManager, RoleM
     {
         Put("users/{UserId}/roles/{RoleId}");
         Roles("Admin");
-        Group<Identity>();
+        Group<IdentityGroup>();
     }
 
     public override async Task<Results<Ok, NotFound>> HandleAsync(AssignUserRoleRequest req, CancellationToken ct)

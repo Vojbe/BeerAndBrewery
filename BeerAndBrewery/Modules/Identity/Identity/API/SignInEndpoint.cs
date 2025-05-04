@@ -12,7 +12,7 @@ public class SignInEndpoint(UserManager<IdentityUser> userManager, SignInManager
     {
         Post("sign-in");
         AllowAnonymous();
-        Group<Identity>();
+        Group<IdentityGroup>();
     }
 
     public override async Task<Results<Ok<SignInResponse>, UnauthorizedHttpResult>> HandleAsync(SignInRequest req,

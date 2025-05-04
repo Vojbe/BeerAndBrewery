@@ -11,7 +11,7 @@ public class SignUpEndpoint(UserManager<IdentityUser> userManager) : Endpoint<Si
     {
         Post("sign-up");
         AllowAnonymous();
-        Group<Identity>();
+        Group<IdentityGroup>();
     }
 
     public override async Task<Results<Ok, BadRequest<string>>> HandleAsync(SignUpRequest req, CancellationToken ct)
