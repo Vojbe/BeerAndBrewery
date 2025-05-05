@@ -18,7 +18,7 @@ public class DeleteEndpoint(DomainDbContext domainDbContext) : Endpoint<HopIdReq
 
     public override async Task<Results<NoContent, NotFound>> ExecuteAsync(HopIdRequest req, CancellationToken ct)
     {
-        var hop = await domainDbContext.Hop.Where(p => p.HopId == req.HopId).FirstOrDefaultAsync(ct);
+        var hop = await domainDbContext.Hop.Where(h => h.HopId == req.HopId).FirstOrDefaultAsync(ct);
         if (hop is null)
         {
             return TypedResults.NotFound();

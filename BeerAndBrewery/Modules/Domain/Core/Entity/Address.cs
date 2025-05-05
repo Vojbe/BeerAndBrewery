@@ -14,5 +14,5 @@ public class Address
     public string Number { get; set; } = null!;
     [StringLength(50)]
     public string City { get; set; } = null!;
-    public string PostalCode { get; set; } = null!;
+    public int PostalCode { get; set; }
 }

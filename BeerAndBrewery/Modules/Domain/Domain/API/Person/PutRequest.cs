@@ -2,9 +2,8 @@
 
 namespace BeerAndBrewery.Modules.Domain.API.Person;
 
-public class PutRequest
+public class PutRequest : PersonIdRequest
 {
-    public int PersonId { get; set; }
     [MaxLength(50), Required]
     public string FirstName { get; set; } = null!;
     [MaxLength(50), Required]

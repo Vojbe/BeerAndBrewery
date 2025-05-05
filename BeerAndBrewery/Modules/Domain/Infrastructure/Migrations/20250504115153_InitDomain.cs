@@ -20,7 +20,7 @@ namespace BeerAndBrewery.Modules.Domain.Infrastructure.Migrations
                     Street = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     Number = table.Column<string>(type: "nvarchar(15)", maxLength: 15, nullable: false),
                     City = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    PostalCode = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    PostalCode = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {

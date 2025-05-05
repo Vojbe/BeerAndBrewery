@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace BeerAndBrewery.Modules.Domain.API.Hop;
+﻿namespace BeerAndBrewery.Modules.Domain.API.Hop;
 
 public class HopResponse
 {
