@@ -11,6 +11,15 @@
 * Hlavní uživatelský účet: SA
   * Heslo: `28024337_c606A1eb2`
 
+Databáze byla pouštěna v rámci Dockeru pomocí následujících příkazů:
+
+```bash
+docker pull mcr.microsoft.com/mssql/server:2022-latest
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=28024337_c606A1eb2" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest
+```
+
+Pro připojení byl využit následující connection string:
+
 ```json
 {
   "ConnectionStrings": {
@@ -18,6 +27,8 @@
   }
 }
 ```
+
+Tabulky v databázy byly vystavěny pomocí přístupu Code First za pomocí migrací. Data byly do nich vloženy [Insert Scriptem](BeerAndBrewery/Modules/Domain/Infrastructure/InsertScript.sql).
 
 ## Kategorie dotazů
 
