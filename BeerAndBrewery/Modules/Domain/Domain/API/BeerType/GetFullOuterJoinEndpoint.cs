@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BeerAndBrewery.Modules.Domain.API.BeerType;
 
-public class GetFullOuterJoin(DomainDbContext domainDbContext)
+public class GetFullOuterJoinEndpoint(DomainDbContext domainDbContext)
     : EndpointWithoutRequest<Ok<List<FullOuterJoinResponse>>>
 {
     public override void Configure()
