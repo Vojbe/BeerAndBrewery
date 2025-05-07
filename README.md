@@ -1,7 +1,7 @@
 # NI-DNP – Semestrální práce
 
 * Téma: `Pivo a pivovary (Beer and Brewery)`
-* Stručný popis domény: `Základem databáze jsou záznamy pivovarů, které se skládají ze jména pivovaru a kontaktu(číslo nebo email). Každý pivovar má také adresu, která se skládá z ulice, čísla popisného, města a PSČ, a majitele, který má jméno, svoji domovskou lokaci (stát, ze kterého pochází) a případně firmu, přes kterou vlastní pivovar. Jeden majitel může vlastnit jeden či více pivovarů. Další důležitou osobou je mistr sládek. U každého sládka je zaevidováno jeho jméno, věk, délku jeho pivovarnické praxe v letech a také pracovní poměr, který se skládá z data začátku pracovního poměru a případně jeho konce. Pracovní poměr je spojen s určitým pivovarem. Podle pracovního poměru může mít sládek roli hlavní sládek. Dále má každý pivovar samozřejmě nějaké pivo nebo piva, které vyrábí. Pivo má název a pojí se k němu sládek a druh piva. Druh piva má zaznamenán název a stupňovitost. Ke každému druhu je pak připojen nějaký druh chmele a balení. U chmele je vždy uveden název odrůdy, použitá konzistence a země původu. Balení obsahuje údaje o použitém materiálu a objemu balení, který je měřen v mililitrech. Druh piva může mít více balení. Názvy tabulek a polí byly v implementaci přeloženy do angličtiny.`
+* Stručný popis domény: `Základem databáze jsou záznamy pivovarů, které se skládají ze jména pivovaru a kontaktu (číslo nebo email). Každý pivovar má také adresu, která se skládá z ulice, čísla popisného, města a PSČ, a majitele, který má jméno, svoji domovskou lokaci (stát, ze kterého pochází) a případně firmu, přes kterou vlastní pivovar. Jeden majitel může vlastnit jeden či více pivovarů. Další důležitou osobou je mistr sládek. U každého sládka je zaevidováno jeho jméno, věk, délku jeho pivovarnické praxe v letech a také pracovní poměr, který se skládá z data začátku pracovního poměru a případně jeho konce. Pracovní poměr je spojen s určitým pivovarem. Podle pracovního poměru může mít sládek roli hlavní sládek. Dále má každý pivovar samozřejmě nějaké pivo nebo piva, které vyrábí. Pivo má název a pojí se k němu sládek a druh piva. Druh piva má zaznamenán název a stupňovitost. Ke každému druhu je pak připojen nějaký druh chmele a balení. U chmele je vždy uveden název odrůdy, použitá konzistence a země původu. Balení obsahuje údaje o použitém materiálu a objemu balení, který je měřen v mililitrech. Druh piva může mít více balení. Názvy tabulek a polí byly v implementaci přeloženy do angličtiny.`
 
 ![](diagram.png)
 
@@ -10,6 +10,14 @@
 * Typ: Microsoft SQL Server
 * Hlavní uživatelský účet: SA
   * Heslo: `28024337_c606A1eb2`
+
+```json
+{
+  "ConnectionStrings": {
+    "SqlConnection": "Server=localhost,1433;Database=BeerAndBrewery;User Id=SA;Password=28024337_c606A1eb2;TrustServerCertificate=True;"
+  }
+}
+```
 
 ## Kategorie dotazů
 
