@@ -18,6 +18,7 @@ public class DomainDbContext(DbContextOptions<DomainDbContext> options) : BaseDb
     public DbSet<Owner> Owner { get; set; } = null!;
     public DbSet<Package> Package { get; set; } = null!;
     public DbSet<Person> Person { get; set; } = null!;
+    public DbSet<OldBrewers> OldBrewers { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

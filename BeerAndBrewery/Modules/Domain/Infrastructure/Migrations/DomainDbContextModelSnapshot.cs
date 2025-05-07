@@ -40,9 +40,9 @@ namespace BeerAndBrewery.Modules.Domain.Infrastructure.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.Property<string>("PostalCode")
+                    b.Property<int>("PostalCode")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("int");
 
                     b.Property<string>("Street")
                         .IsRequired()
@@ -346,7 +346,7 @@ namespace BeerAndBrewery.Modules.Domain.Infrastructure.Migrations
                     b.HasOne("BeerAndBrewery.Modules.Domain.Core.Entity.HeadBrewer", "HeadBrewer")
                         .WithMany()
                         .HasForeignKey("EmploymentId", "BrewerBreweryId", "PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Brewery");
