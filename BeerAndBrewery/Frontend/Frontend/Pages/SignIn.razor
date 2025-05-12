@@ -1,0 +1,48 @@
+﻿@page "/sign-in"
+@inject ApiClient ApiClient
+@inject TokenService TokenService
+@inject NavigationManager Navigation
+
+<EditForm Model="@SignInModel" OnValidSubmit="@HandleSingIn" class="container mt-5">
+    <DataAnnotationsValidator/>
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <h3 class="text-center mb-4">Login</h3>
+            <div class="form-group mb-3">
+                <InputText @bind-Value="SignInModel.Username" class="form-control" placeholder="Username"/>
+                <ValidationMessage For="@(() => SignInModel.Username)"/>
+            </div>
+            <div class="form-group mb-3">
+                <InputText @bind-Value="SignInModel.Password" class="form-control" placeholder="Password"
+                           type="password"/>
+                <ValidationMessage For="@(() => SignInModel.Password)"/>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </div>
+    </div>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <p style="color:red">@ErrorMessage</p>
+}
+
+@code {
+    private BeerAndBreweryModulesIdentityAPISignInRequest SignInModel { get; set; } = new();
+    private string ErrorMessage { get; set; } = null!;
+
+    private async Task HandleSingIn()
+    {
+        try
+        {
+            var response = await ApiClient.BeerAndBreweryModulesIdentityAPISignInEndpointAsync(SignInModel);
+            await TokenService.SetTokenAsync(response.AccessToken);
+            Navigation.NavigateTo("/");
+        }
+        catch (ApiException e)
+        {
+            ErrorMessage = e.Message;
+        }
+    }
+
+}

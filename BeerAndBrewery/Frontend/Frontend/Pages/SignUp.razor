@@ -1,0 +1,50 @@
+﻿@page "/sign-up"
+@inject ApiClient ApiClient
+@inject NavigationManager Navigation
+
+<EditForm Model="@SignUpModel" OnValidSubmit="@HandleSingUp" class="container mt-5">
+    <DataAnnotationsValidator/>
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <h3 class="text-center mb-4">Create Account</h3>
+            <div class="form-group mb-3">
+                <InputText @bind-Value="SignUpModel.Username" class="form-control" placeholder="Username"/>
+                <ValidationMessage For="@(() => SignUpModel.Username)"/>
+            </div>
+            <div class="form-group mb-3">
+                <InputText @bind-Value="SignUpModel.Password" class="form-control" placeholder="Password"
+                           type="password"/>
+                <ValidationMessage For="@(() => SignUpModel.Password)"/>
+            </div>
+            <div class="form-group mb-3">
+                <InputText @bind-Value="SignUpModel.Email" class="form-control" placeholder="Email" type="email"/>
+                <ValidationMessage For="@(() => SignUpModel.Email)"/>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+        </div>
+    </div>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <p style="color:red">@ErrorMessage</p>
+}
+
+@code {
+    private BeerAndBreweryModulesIdentityAPISignUpRequest SignUpModel { get; set; } = new();
+    private string ErrorMessage { get; set; } = null!;
+
+    private async Task HandleSingUp()
+    {
+        try
+        {
+            await ApiClient.BeerAndBreweryModulesIdentityAPISignUpEndpointAsync(SignUpModel);
+            Navigation.NavigateTo("/sign-in");
+        }
+        catch (ApiException e)
+        {
+            ErrorMessage = e.Message;
+        }
+    }
+
+}

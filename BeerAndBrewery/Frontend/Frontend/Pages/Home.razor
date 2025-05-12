@@ -1,0 +1,15 @@
+﻿@page "/"
+@inject TokenService TokenService
+
+<PageTitle>Beer & Brewery</PageTitle>
+
+@if (!TokenService.IsAuthenticated)
+{
+    <h1 class="display-4">Welcome to Beer & Brewery!</h1>
+    <p class="lead">Sign In or Sign Up 🍺</p>
+}
+else
+{
+    <h1 class="display-4">Welcome Back! 🍻</h1>
+    <img src="beer.jpg" alt="Beer" class="img-fluid mt-4" style="max-height: 600px;" />
+}

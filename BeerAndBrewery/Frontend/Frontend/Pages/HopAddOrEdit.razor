@@ -1,0 +1,133 @@
+﻿@page "/hop/add"
+@page "/hop/{HopId:int}"
+@inject ApiClient ApiClient
+@inject NavigationManager NavigationManager
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <p style="color:red">@ErrorMessage</p>
+}
+
+@if (HopPostRequest is not null)
+{
+    <EditForm Model="@HopPostRequest" OnValidSubmit="@PostSubmit" class="container mt-5">
+        <DataAnnotationsValidator/>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h3 class="mb-4">Create Hop</h3>
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name:</label>
+                    <InputText id="name" @bind-Value="HopPostRequest.Name" class="form-control"/>
+                    <ValidationMessage For="@(() => HopPostRequest.Name)"/>
+                </div>
+
+                <div class="mb-3">
+                    <label for="origin" class="form-label">Origin:</label>
+                    <InputText id="origin" @bind-Value="HopPostRequest.Origin" class="form-control"/>
+                    <ValidationMessage For="@(() => HopPostRequest.Origin)"/>
+                </div>
+
+                <div class="mb-3">
+                    <label for="consistency" class="form-label">Consistency:</label>
+                    <InputText id="consistency" @bind-Value="HopPostRequest.Consistency" class="form-control"/>
+                    <ValidationMessage For="@(() => HopPostRequest.Consistency)"/>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Save</button>
+            </div>
+        </div>
+    </EditForm>
+}
+else if (HopPutRequest is not null)
+{
+    <EditForm Model="@HopPutRequest" OnValidSubmit="@PutSubmit" class="container mt-5">
+        <DataAnnotationsValidator/>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h3 class="mb-4">@($"Edit Hop {HopId}")</h3>
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name:</label>
+                    <InputText id="name" @bind-Value="HopPutRequest.Name" class="form-control"/>
+                    <ValidationMessage For="@(() => HopPutRequest.Name)"/>
+                </div>
+
+                <div class="mb-3">
+                    <label for="origin" class="form-label">Origin:</label>
+                    <InputText id="origin" @bind-Value="HopPutRequest.Origin" class="form-control"/>
+                    <ValidationMessage For="@(() => HopPutRequest.Origin)"/>
+                </div>
+
+                <div class="mb-3">
+                    <label for="consistency" class="form-label">Consistency:</label>
+                    <InputText id="consistency" @bind-Value="HopPutRequest.Consistency" class="form-control"/>
+                    <ValidationMessage For="@(() => HopPutRequest.Consistency)"/>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Save</button>
+            </div>
+        </div>
+    </EditForm>
+}
+
+@code {
+    BeerAndBreweryModulesDomainAPIHopPostRequest? HopPostRequest { get; set; }
+    BeerAndBreweryModulesDomainAPIHopPutRequest? HopPutRequest { get; set; }
+    [Parameter] public int HopId { get; set; }
+    private string ErrorMessage { get; set; } = null!;
+
+    protected override void OnInitialized()
+    {
+        HopPostRequest = new BeerAndBreweryModulesDomainAPIHopPostRequest();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (HopId != 0)
+        {
+            try
+            {
+                HopPostRequest = null;
+                var hop = await ApiClient.GetHopAsync(HopId);
+                HopPutRequest = new BeerAndBreweryModulesDomainAPIHopPutRequest
+                {
+                    Name = hop.Name,
+                    Origin = hop.Origin,
+                    Consistency = hop.Consistency
+                };
+            }
+            catch (ApiException e)
+            {
+                ErrorMessage = e.Message;
+            }
+        }
+    }
+
+    private async Task PostSubmit()
+    {
+        try
+        {
+            await ApiClient.CreateHopAsync(HopPostRequest);
+            NavigationManager.NavigateTo("/hop");
+        }
+        catch (ApiException e)
+        {
+            ErrorMessage = e.Message;
+        }
+    }
+
+    private async Task PutSubmit()
+    {
+        try
+        {
+            await ApiClient.UpdateHopAsync(HopId, HopPutRequest);
+            NavigationManager.NavigateTo("/hop");
+        }
+        catch (ApiException e)
+        {
+            ErrorMessage = e.Message;
+        }
+    }
+
+}

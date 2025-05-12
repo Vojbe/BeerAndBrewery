@@ -1,0 +1,75 @@
+﻿@page "/hop"
+@inject ApiClient ApiClient
+
+<PageTitle>Hop List</PageTitle>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <p style="color:red">@ErrorMessage</p>
+}
+
+<div class="row">
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Consistency</th>
+            <th scope="col">Origin</th>
+            <th>
+                <a class="btn btn-primary" role="button" href="hop/add">Add</a>
+            </th>
+            <th/>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var hop in Hops)
+        {
+            <tr>
+                <td>@hop.HopId</td>
+                <td>@hop.Name</td>
+                <td>@hop.Consistency</td>
+                <td>@hop.Origin</td>
+                <td>
+                    <a class="btn btn-warning" role="button" href="hop/@hop.HopId">Update</a>
+                </td>
+                <td>
+                    <a class="btn btn-danger" role="button" @onclick="()=>Delete(hop.HopId)">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    ICollection<BeerAndBreweryModulesDomainAPIHopHopResponse> Hops { get; set; } = new List<BeerAndBreweryModulesDomainAPIHopHopResponse>();
+    private string ErrorMessage { get; set; } = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Hops = await ApiClient.GetAllHopsAsync();
+        }
+        catch (ApiException e)
+        {
+            ErrorMessage = e.Message;
+        }
+    }
+
+    private async Task Delete(int hopId)
+    {
+        try
+        {
+            await ApiClient.DeleteHopAsync(hopId);
+            Hops = await ApiClient.GetAllHopsAsync();
+            StateHasChanged();
+        }
+        catch (ApiException e)
+        {
+            ErrorMessage = e.Message;
+        }
+    }
+
+}
