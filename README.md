@@ -50,3 +50,24 @@ Tabulky v databázy byly vystavěny pomocí přístupu Code First za pomocí mig
 |    N    |   POST endpointy     |
 |    O    |   PUT endpointy     |
 |    P    |   DELETE endpointy     |
+
+
+## Frontend
+
+Na frontendu byly použity CRUD endpointy pro práci s chmelem (Hop).
+
+![](dnp1.png)
+
+![](dnp2.png)
+
+![](dnp3.png)
+
+![](dnp4.png)
+
+![](dnp5.png)
+
+![](dnp6.png)
+
+![](dnp7.png)
+
+![](dnp8.png)
